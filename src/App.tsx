@@ -120,10 +120,6 @@ const VALID_APPS: AppId[] = [
   "claude",
   "claude-desktop",
   "codex",
-  "gemini",
-  "opencode",
-  "openclaw",
-  "hermes",
 ];
 
 const getInitialApp = (): AppId => {
@@ -185,21 +181,13 @@ function App() {
     claude: true,
     "claude-desktop": true,
     codex: true,
-    gemini: true,
-    opencode: true,
-    openclaw: true,
-    hermes: true,
-  };
+  } as any;
 
   const getFirstVisibleApp = (): AppId => {
+    if (visibleApps.codex) return "codex";
     if (visibleApps.claude) return "claude";
     if (visibleApps["claude-desktop"]) return "claude-desktop";
-    if (visibleApps.codex) return "codex";
-    if (visibleApps.gemini) return "gemini";
-    if (visibleApps.opencode) return "opencode";
-    if (visibleApps.openclaw) return "openclaw";
-    if (visibleApps.hermes) return "hermes";
-    return "claude"; // fallback
+    return "codex"; // fallback
   };
 
   useEffect(() => {
