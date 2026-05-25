@@ -74,6 +74,9 @@ export default function OpenCodexApp() {
       // 4. Ensure Proxy Takeover is enabled for Codex
       await setTakeoverForApp({ appType: "codex", enabled: true });
 
+      // 5. Open Terminal
+      await providersApi.openTerminal(providerId, "codex");
+
       toast.success("启动成功！现在可以去使用 Codex 了。");
     } catch (error: any) {
       toast.error(`启动失败: ${error?.message || error}`);
